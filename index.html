@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071521"><meta name="description" content="TatkalMate Agent — offline railway booking workflow simulator">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>TatkalMate Agent</title>
+<style>
+:root{color-scheme:dark;--bg:#071521;--panel:#102336;--panel2:#152c40;--line:#294459;--text:#eff8ff;--muted:#9bb1c2;--mint:#67f0b7;--cyan:#68d8ff;--gold:#ffd17c;--red:#ff8e9c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(800px 500px at 90% -10%,#16404b 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 17px 18px;max-width:780px;margin:auto}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:-.04em}.logo{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,var(--mint),var(--cyan));color:#061722;font-size:22px}
+.kicker{margin-top:20px;color:var(--mint);font-size:10px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}h1{font-size:34px;line-height:1.02;letter-spacing:-.06em;margin:7px 0 8px}header p{color:var(--muted);font-size:13px;margin:0;max-width:600px}
+main{max-width:780px;margin:auto;padding:0 13px 40px}.tabs{display:flex;gap:7px;overflow:auto;padding:8px 0 13px;position:sticky;top:0;background:#071521ee;backdrop-filter:blur(12px);z-index:5}.tab{white-space:nowrap;background:#102336;color:#b8cad8;border:1px solid var(--line);border-radius:99px;padding:9px 13px;font-weight:800;font-size:11px}.tab.active{background:var(--mint);color:#062016;border-color:var(--mint)}
+.panel{background:linear-gradient(150deg,#12283a,#0d1e2d);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 13px;box-shadow:0 14px 40px #0003}.panel h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field.full{grid-column:1/-1}label{display:block;font-size:10px;color:var(--muted);font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin:0 0 5px}input,select{width:100%;min-width:0;padding:12px;border-radius:11px;border:1px solid #34516a;background:#091927;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--mint);box-shadow:0 0 0 3px #67f0b722}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}button{border:0;border-radius:11px;padding:11px 14px;background:#203b50;color:#e9f7ff;font-weight:850;font-size:12px;cursor:pointer}.primary{background:var(--mint);color:#061b15}.outline{border:1px solid #3a5a70;background:transparent}.danger{background:#482b36;color:#ffc5cc}.hidden{display:none!important}
+.stepbar{display:flex;gap:5px;margin:4px 0 15px}.stepbar i{height:5px;border-radius:9px;background:#2b4356;flex:1}.stepbar i.done{background:var(--mint)}.status{border:1px solid #34576a;background:#102d3c;border-radius:12px;padding:11px 12px;font-size:12px;color:#c5e8f2;margin:10px 0}.warning{border:1px solid #66512d;background:#302719;color:#f5dca8;border-radius:12px;padding:11px;font-size:11px;margin:10px 0}
+.train{border:1px solid var(--line);background:#0a1b29;border-radius:13px;padding:13px;margin:9px 0}.train.selected{border-color:var(--mint);box-shadow:0 0 0 2px #67f0b71c}.trainhead{display:flex;justify-content:space-between;gap:8px}.train strong{font-size:14px}.tag{font-size:9px;color:var(--mint);border:1px solid #326451;padding:3px 7px;border-radius:99px;white-space:nowrap}.trainmeta{font-size:11px;color:var(--muted);margin-top:5px}.pax{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0}.paxgrid{display:grid;grid-template-columns:1.5fr .6fr 1fr;gap:8px}.timer{font-size:30px;font-weight:900;letter-spacing:-.05em;color:var(--mint);font-variant-numeric:tabular-nums}
+.log{max-height:210px;overflow:auto;font:11px/1.6 ui-monospace,monospace;color:#b9ccda;background:#07131f;border-radius:10px;padding:10px}.log div{border-bottom:1px solid #1a3041;padding:3px 0}.receipt{border:1px dashed #5d8b78;border-radius:14px;padding:16px;background:#0b2825}.receipt .pnr{font-size:28px;font-weight:950;letter-spacing:.12em;color:var(--mint)}footer{max-width:780px;padding:0 16px 28px;margin:auto;color:#8298aa;font-size:10px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.paxgrid{grid-template-columns:1fr 1fr}.paxgrid .name{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="logo">↗</span>tatkal<span style="color:var(--mint)">mate</span><span style="font-size:10px;color:var(--muted);letter-spacing:.1em">AGENT LAB</span></div>
+<div class="kicker">Mobile booking workflow simulator</div><h1>Practice the flow.<br><span style="color:var(--mint)">Master the steps.</span></h1>
+<p>A local training environment for railway booking workflows. It does not connect to IRCTC or book real tickets.</p></header>
+<main>
+<nav class="tabs" aria-label="App sections">
+<button class="tab active" data-tab="booking">Booking lab</button><button class="tab" data-tab="passengers">Passengers</button><button class="tab" data-tab="logs">Run logs</button><button class="tab" data-tab="about">About</button>
+</nav>
+<section id="booking">
+<div class="panel"><h2>01 · Journey configuration</h2><div class="grid">
+<div><label>From</label><input id="from" placeholder="Gorakhpur (GKP)" value="Gorakhpur (GKP)"></div>
+<div><label>To</label><input id="to" placeholder="Bhubaneswar (BBS)" value="Bhubaneswar (BBS)"></div>
+<div><label>Journey date</label><input id="date" type="date"></div>
+<div><label>Class</label><select id="cls"><option>3A</option><option>2A</option><option>SL</option><option>2S</option></select></div>
+<div><label>Quota</label><select id="quota"><option>Tatkal</option><option>Premium Tatkal</option><option>General</option></select></div>
+<div><label>Train filter</label><input id="filter" placeholder="Train name or number (optional)"></div>
+</div><div class="btns"><button class="primary" id="search">Find demo trains</button><button class="outline" id="reset">Reset</button></div>
+<p class="muted">Demo timetable and inventory only — not live railway data.</p></div>
+<div class="panel"><h2>02 · Demo train results</h2><div id="trains"><p class="muted">Set your route and tap “Find demo trains”.</p></div></div>
+<div class="panel"><h2>03 · Simulated booking workflow</h2><div class="stepbar" id="stepbar"><i></i><i></i><i></i><i></i><i></i></div><div class="status" id="stepText">Select a demo train to begin.</div>
+<div class="btns"><button id="next" class="primary" disabled>Run next step →</button><button id="restart" class="outline">Restart simulation</button></div>
+<div class="warning">All steps below are simulated. No IRCTC login, CAPTCHA, OTP, payment, reservation or real ticket submission occurs.</div></div>
+<div class="panel"><h2>04 · Confirmation sandbox</h2><div id="confirmation" class="muted">A demo receipt appears here after the simulated workflow finishes.</div></div>
+</section>
+<section id="passengers" class="hidden">
+<div class="panel"><h2>Passenger profile store</h2><p class="muted">Profiles stay in this browser on this device. Do not save Aadhaar numbers, passwords, OTPs or payment credentials.</p><div id="paxList"></div><div class="btns"><button class="primary" id="addPax">＋ Add passenger</button><button class="outline" id="savePax">Save profiles</button></div></div>
+</section>
+<section id="logs" class="hidden"><div class="panel"><h2>Execution trace</h2><p class="muted">See what the simulator did at each stage.</p><div class="log" id="log"><div>Agent ready. Waiting for input.</div></div><div class="btns"><button class="outline" id="clearLog">Clear log</button><button class="outline" id="exportLog">Export log</button></div></div></section>
+<section id="about" class="hidden"><div class="panel"><h2>What this product does</h2><p class="muted">TatkalMate Agent is a client-side educational simulator. It demonstrates stateful booking workflows, input validation, passenger management, simulated inventory, confirmation generation and audit logging.</p><div class="warning">It is not affiliated with Indian Railways or IRCTC. It does not automate or interact with IRCTC, scrape availability, bypass protections or make payments.</div><h2 style="margin-top:18px">Install on Android</h2><p class="muted">Host this folder on an HTTPS static site, open its URL in Chrome, then use Chrome menu → Install app / Add to Home screen. Once installed and opened online once, the service worker caches the app for offline use.</p><p class="muted">All data is stored locally in your browser. Clearing browser storage removes it.</p></div></section>
+</main>
+<footer>TatkalMate Agent Lab · Offline-capable PWA · Educational simulator only · v1.0</footer>
+<script>
+const $=id=>document.getElementById(id),STORE='tma_profiles_v1';let selected=null,step=0,trainData=[],logs=[];
+const stages=['Choose a train','Validate journey and passenger inputs','Check simulated inventory','Review simulated payment summary','Generate demo confirmation'];
+function log(msg){let t=new Date().toLocaleTimeString();logs.unshift(`[${t}] ${msg}`);renderLog();}
+function renderLog(){$('log').innerHTML=logs.map(x=>'<div>'+esc(x)+'</div>').join('')||'<div>No events.</div>';}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['booking','passengers','logs','about'].forEach(x=>$(x).classList.toggle('hidden',x!==b.dataset.tab));});
+function trains(){let f=$('filter').value.toLowerCase();return [{n:'12506',name:'North East Express (DEMO)',from:'GKP',to:'BBS',dep:'06:35',arr:'10:20 +1',avail:7,fare:1840},{n:'22806',name:'ANVT–BBS Superfast (DEMO)',from:'GKP',to:'BBS',dep:'14:10',arr:'19:45 +1',avail:3,fare:2120},{n:'18464',name:'Prashanti Express (DEMO)',from:'GKP',to:'BBS',dep:'21:15',arr:'05:30 +2',avail:0,fare:1690}].filter(x=>!f||(x.n+' '+x.name).toLowerCase().includes(f));}
+$('search').onclick=()=>{trainData=trains();$('trains').innerHTML=trainData.length?trainData.map((t,i)=>`<div class="train ${selected===i?'selected':''}" data-train="${i}"><div class="trainhead"><strong>${t.n} · ${t.name}</strong><span class="tag">${t.avail?'DEMO AVAILABLE':'DEMO WAITLIST'}</span></div><div class="trainmeta">${t.from} → ${t.to} · ${t.dep} → ${t.arr} · ₹${t.fare} demo fare · ${t.avail} demo seats</div><div class="btns"><button class="outline" data-pick="${i}">Select this demo train</button></div></div>`).join(''):'<p class="muted">No matching demo trains.</p>';log(`Displayed ${trainData.length} demo train result(s).`);};
+$('trains').addEventListener('click',e=>{let i=e.target.dataset.pick;if(i===undefined)return;selected=+i;step=0;renderStages();$('trains').querySelectorAll('.train').forEach((x,j)=>x.classList.toggle('selected',j===selected));$('next').disabled=false;log(`Selected demo train ${trainData[selected].n}.`);});
+function renderStages(){$('stepbar').innerHTML=stages.map((_,i)=>`<i class="${i<step?'done':''}"></i>`).join('');$('stepText').textContent=step>=stages.length?'Simulation complete. Demo confirmation generated.':stages[step]+'. Tap “Run next step” to continue.';$('next').textContent=step===stages.length-1?'Generate demo ticket':'Run next step →';}
+$('next').onclick=()=>{if(selected===null)return;let t=trainData[selected];if(step===0){log('Train selection confirmed in simulator.');}
+if(step===1){let from=$('from').value.trim(),to=$('to').value.trim(),date=$('date').value;if(!from||!to||!date){alert('Enter origin, destination and journey date first.');return;}let ps=JSON.parse(localStorage.getItem(STORE)||'[]');if(!ps.length){alert('Add at least one passenger in the Passengers tab.');return;}log(`Validated route ${from} → ${to}, date ${date}, ${ps.length} passenger(s).`);}
+if(step===2){if(t.avail===0){alert('This demo train has zero demo seats. Restart and select another train.');return;}log(`Demo inventory check: ${t.avail} seats available.`);}
+if(step===3){log(`Displayed simulated payment amount ₹${t.fare}. No payment was initiated.`);}
+step++;renderStages();if(step===stages.length){$('next').disabled=true;let pnr='TM'+Math.floor(10000000+Math.random()*89999999);$('confirmation').innerHTML=`<div class="receipt"><div class="tag">SIMULATED · NOT A REAL TICKET</div><div class="pnr">${pnr}</div><b>${esc(t.n)} · ${esc(t.name)}</b><p class="muted">${esc($('from').value)} → ${esc($('to').value)}<br>Journey date: ${esc($('date').value)}<br>Class: ${esc($('cls').value)} · Quota: ${esc($('quota').value)}</p><p class="muted">Demo fare: ₹${t.fare}</p><b style="color:var(--mint)">Workflow simulation successful</b></div>`;log(`Generated simulated confirmation ${pnr}. No reservation was made.`);}else log(`Completed stage ${step}/${stages.length}.`);};
+function renderStagesInitial(){renderStages();$('next').disabled=selected===null;}
+$('restart').onclick=()=>{step=0;$('confirmation').textContent='A demo receipt appears here after the simulated workflow finishes.';renderStagesInitial();log('Workflow simulation reset.');};
+$('reset').onclick=()=>{$('from').value='';$('to').value='';$('date').value='';$('filter').value='';$('trains').innerHTML='<p class="muted">Set your route and tap “Find demo trains”.</p>';selected=null;step=0;$('next').disabled=true;renderStages();log('Journey configuration reset.');};
+let pax=JSON.parse(localStorage.getItem(STORE)||'[]');
+function renderPax(){$('paxList').innerHTML=pax.length?pax.map((p,i)=>`<div class="pax"><div class="paxgrid"><div class="name"><label>Full name</label><input data-i="${i}" data-k="name" value="${esc(p.name)}" placeholder="Name as on ID"></div><div><label>Age</label><input type="number" min="0" max="120" data-i="${i}" data-k="age" value="${esc(p.age)}"></div><div><label>Gender</label><select data-i="${i}" data-k="gender"><option value="">Select</option>${['Male','Female','Other'].map(x=>`<option ${p.gender===x?'selected':''}>${x}</option>`).join('')}</select></div></div><div class="btns"><button class="danger" data-remove="${i}">Remove passenger</button></div></div>`).join(''):'<p class="muted">No saved passenger profiles.</p>';}
+$('addPax').onclick=()=>{if(pax.length>=6)return alert('Maximum 6 demo passengers.');pax.push({name:'',age:'',gender:''});renderPax();};
+$('paxList').addEventListener('input',e=>{let i=e.target.dataset.i,k=e.target.dataset.k;if(i!==undefined&&k)pax[+i][k]=e.target.value;});
+$('paxList').addEventListener('change',e=>{let i=e.target.dataset.i,k=e.target.dataset.k;if(i!==undefined&&k)pax[+i][k]=e.target.value;});
+$('paxList').addEventListener('click',e=>{let i=e.target.dataset.remove;if(i!==undefined){pax.splice(+i,1);renderPax();}});
+$('savePax').onclick=()=>{if(pax.some(p=>!p.name.trim()||!p.age||!p.gender))return alert('Complete each passenger name, age and gender.');localStorage.setItem(STORE,JSON.stringify(pax));log(`Saved ${pax.length} passenger profile(s) locally.`);alert('Passenger profiles saved on this device.');};
+$('clearLog').onclick=()=>{logs=[];renderLog();};$('exportLog').onclick=()=>{let blob=new Blob([logs.join('\n')],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tatkalmate-agent-log.txt';a.click();URL.revokeObjectURL(a.href);};
+renderPax();renderStagesInitial();log('TatkalMate Agent simulator initialized.');
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

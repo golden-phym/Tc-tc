@@ -1,0 +1,19 @@
+{
+  "name": "TatkalMate Agent",
+  "short_name": "TatkalMate",
+  "description": "Offline railway booking workflow simulator",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071521",
+  "theme_color": "#071521",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
